@@ -18,6 +18,7 @@ const OUTPUT_FORMAT = `Finish with exactly one JSON object inside <result></resu
     { "claim": "the exact sentence or phrase from the draft", "problem": "why it is unsupported or wrong", "fix": "what to change it to, or [TO CONFIRM: ...]" }
   ]
 }
+List at most 25 issues, most serious first, and keep each field to one or two sentences.
 Return an empty issues list if nothing needs fixing.`;
 
 export async function POST(req) {
@@ -30,7 +31,7 @@ export async function POST(req) {
 
     const response = await client.messages.create({
       model,
-      max_tokens: 6000,
+      max_tokens: 16000,
       system,
       messages: [
         {
@@ -48,7 +49,10 @@ export async function POST(req) {
 
     const text = response.content.filter((b) => b.type === "text").map((b) => b.text).join("");
     const result = extractTagged(text, "result");
-    if (!result) return Response.json({ error: "The fact-check did not return a result. Try again." }, { status: 502 });
+    if (!result) {
+      const why = response.stop_reason === "max_tokens" ? " It ran out of room; try again, or shorten the draft." : " Try again.";
+      return Response.json({ error: `The fact-check did not return a result.${why}` }, { status: 502 });
+    }
     return Response.json({ ...result, metrics: runMetrics("Fact-check", model, response.usage, settings, started) });
   } catch (err) {
     return Response.json({ error: err.message || "Fact-check failed." }, { status: 500 });
