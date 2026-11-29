@@ -15,7 +15,7 @@ export async function POST(req) {
 
   const stream = client.messages.stream({
     model,
-    max_tokens: 16000,
+    max_tokens: 24000,
     system,
     messages: [
       {
@@ -37,6 +37,9 @@ export async function POST(req) {
       stream.on("text", (t) => controller.enqueue(encoder.encode(t)));
       try {
         const final = await stream.finalMessage();
+        if (final.stop_reason === "max_tokens") {
+          controller.enqueue(encoder.encode("\n\n[Draft stopped at the length limit. Rewrite, or ask for a shorter draft in the notes.]"));
+        }
         const metrics = runMetrics("Draft", model, final.usage, settings, started);
         controller.enqueue(encoder.encode(METRICS_MARKER + JSON.stringify(metrics)));
       } catch (err) {
