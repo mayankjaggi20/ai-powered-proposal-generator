@@ -63,7 +63,7 @@ export async function POST(req) {
     const allBlocks = [];
     let usage = {};
     for (let i = 0; i < 4; i++) {
-      const response = await client.messages.create({ model, max_tokens: 10000, system, tools, messages });
+      const response = await client.messages.create({ model, max_tokens: 16000, system, tools, messages });
       allBlocks.push(...response.content);
       usage = addUsage(usage, response.usage);
       if (response.stop_reason !== "pause_turn") break;
