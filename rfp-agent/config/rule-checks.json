@@ -1,0 +1,17 @@
+{
+  "protected_names": ["GlucoWell Health", "GlucoWell"],
+  "banned_phrases": ["world-class", "cutting-edge", "best-in-class", "leverage", "synergy", "seamless"],
+  "commitment_patterns": [
+    "\\bguarantee(s|d)?\\b",
+    "\\bwarrant(y|ies|s)?\\b",
+    "\\bwithin \\d+ (business )?(hours?|days?|weeks?)\\b",
+    "\\b\\d{2}(\\.\\d+)?\\s?% (uptime|availability)\\b",
+    "[$€£₹]\\s?\\d",
+    "\\b(USD|EUR|GBP|INR|AED)\\s?\\d",
+    "\\bpenalt(y|ies)\\b",
+    "\\bindemnif",
+    "\\bliquidated damages\\b",
+    "\\bwe (will|commit to|promise to) (deliver|go live|complete)\\b[^.]*\\b(by|before)\\b"
+  ],
+  "ignore_numbers_below": 10
+}

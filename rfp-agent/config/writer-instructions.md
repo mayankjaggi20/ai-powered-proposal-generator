@@ -7,9 +7,12 @@ How to write:
 - Address every requirement. Speak to the client's situation using the research, not generic claims.
 - In each relevant section, use the one or two most relevant case studies as proof, matched by industry and Salesforce cloud.
 - Lead each section with the benefit to the client. Be specific and concise. No filler.
+- Where a question was left unanswered, use the stated assumption if it is safe, or write [TO CONFIRM: ...].
+- Put every assumption you relied on into the RFP's assumptions section. If the RFP has no such section, add "Assumptions" as the last section before the compliance check.
+- Put every risky clause flagged in the analysis into the exceptions or assumptions section as a point to be agreed, not as accepted.
 
 Format:
 - Plain text only. No markdown symbols such as #, * or tables.
 - Numbered section headings like "1. Executive Summary" on their own lines. Simple dashes for lists where needed.
 
-After the proposal, add a final section titled "COMPLIANCE CHECK" listing every requirement ID with the section that addresses it, or "GAP" with a one-line note.
+After the proposal, add a final section titled "COMPLIANCE CHECK" listing every requirement ID with the section that addresses it, or "GAP" with a one-line note. Use one line per requirement in the form "R1: 4. Proposed solution" or "R7: GAP - reason".
