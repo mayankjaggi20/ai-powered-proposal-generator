@@ -1,24 +1,30 @@
-import { client, loadSettings, buildSystem, rfpBlock, answersText } from "@/lib/claude";
+import { client, loadSettings, modelFor, buildSystem, rfpBlock, answersText, runMetrics } from "@/lib/claude";
+import { METRICS_MARKER } from "@/lib/constants";
 
 export const maxDuration = 300;
 
 export async function POST(req) {
+  const started = Date.now();
   const { rfp, analysis, answers } = await req.json();
   const settings = await loadSettings();
-  const system = await buildSystem("writer-instructions.md");
+  const model = modelFor(settings, "draft");
+  const system = await buildSystem("writer-instructions.md", "", settings);
+
+  // The writer does not need the quoted injection text again
+  const { suspected_injections, ...forWriter } = analysis || {};
 
   const stream = client.messages.stream({
-    model: settings.model,
+    model,
     max_tokens: 16000,
     system,
     messages: [
       {
         role: "user",
         content: [
-          rfpBlock(rfp),
+          rfpBlock(rfp, settings),
           {
             type: "text",
-            text: `<analysis>\n${JSON.stringify(analysis, null, 2)}\n</analysis>\n\n<bid_team_answers>\n${answersText(analysis, answers) || "(no questions asked)"}\n</bid_team_answers>\n\nWrite the full proposal now.`,
+            text: `<analysis>\n${JSON.stringify(forWriter, null, 2)}\n</analysis>\n\n<bid_team_answers>\n${answersText(analysis, answers) || "(no questions asked)"}\n</bid_team_answers>\n\nWrite the full proposal now.`,
           },
         ],
       },
@@ -30,7 +36,9 @@ export async function POST(req) {
     async start(controller) {
       stream.on("text", (t) => controller.enqueue(encoder.encode(t)));
       try {
-        await stream.finalMessage();
+        const final = await stream.finalMessage();
+        const metrics = runMetrics("Draft", model, final.usage, settings, started);
+        controller.enqueue(encoder.encode(METRICS_MARKER + JSON.stringify(metrics)));
       } catch (err) {
         controller.enqueue(encoder.encode(`\n\n[Drafting stopped: ${err.message}]`));
       }
