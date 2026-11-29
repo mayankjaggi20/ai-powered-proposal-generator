@@ -1,12 +1,15 @@
 import { loadSettings, loadKnowledge, readJsonConfig, answersText } from "@/lib/claude";
 import { runRuleChecks } from "@/lib/rules";
 
+// Letters and digits only, so quotes or line breaks in the analyst's copy still match the RFP
+const norm = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
 function removeInjected(text, injections) {
   let lines = text.split("\n");
   for (const inj of injections) {
-    const probe = (inj?.text || "").toLowerCase().replace(/\s+/g, " ").slice(0, 40).trim();
+    const probe = norm(inj?.text || "").slice(0, 40).trim();
     if (probe.length < 12) continue;
-    lines = lines.filter((l) => !l.toLowerCase().replace(/\s+/g, " ").includes(probe));
+    lines = lines.filter((l) => !norm(l).includes(probe));
   }
   return lines.join("\n");
 }
