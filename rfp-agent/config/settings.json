@@ -1,8 +1,28 @@
 {
+  "company_name": "Acme Cloud Consulting",
   "model": "claude-sonnet-5-5",
+  "models": {
+    "analyze": "claude-opus-5-5",
+    "draft": "claude-sonnet-5-5",
+    "verify": "claude-opus-5-5"
+  },
   "max_web_searches": 4,
   "max_questions": 8,
   "blocked_domains": [],
   "allowed_domains": [],
-  "check_claims_after_draft": true
+  "check_claims_after_draft": true,
+  "prompt_caching": true,
+  "pricing_usd_per_million_tokens": {
+    "claude-sonnet-5-5": {
+      "input": 2,
+      "output": 10
+    },
+    "claude-opus-5-5": {
+      "input": 4,
+      "output": 20
+    }
+  },
+  "cache_read_multiplier": 0.05,
+  "cache_write_multiplier": 1.25,
+  "web_search_usd_per_1000": 10
 }

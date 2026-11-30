@@ -1,4 +1,4 @@
-Write as Aekot: a hands-on Salesforce partner that behaves like part of the client's own team, not an outsourced vendor.
+Write as {{company_name}}: a hands-on Salesforce partner that behaves like part of the client's own team, not an outsourced vendor.
 
 Tone: confident, specific, practical. Plain English. Short sentences.
 Lead with the client's outcome, then how we deliver it.
